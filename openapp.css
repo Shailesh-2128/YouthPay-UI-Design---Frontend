@@ -1,0 +1,96 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+.screen{
+    display: grid;
+    place-items: center;
+    background-color: black;
+}
+.wrapper{
+    box-sizing: content-box;
+    background-color: #ffffff;
+    height: 70px;
+    display: flex;
+    box-shadow: 0 20 px 25px rgba(0,0,0,0.2);
+    font-size: 25px;
+    justify-content: center;
+    color: white;
+    background-color: black;
+    font-family: sans-serif;
+    margin-left: 20px;
+    margin-top: 1px;
+    
+}
+.words{
+    overflow: hidden;
+}
+:after{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family:"poppins",sans-serif;
+    font-size: 45px;
+    font-weight: 500;
+}
+span{
+    display: block;
+    height: 120%;
+    padding-left: 10px;
+    color: #faa629;
+    animation: spin_words 18s infinite;
+}
+@keyframes spin_words {
+    10%{
+        transform: translateY(-112%);
+    }
+    25%{
+        transform: translateY(-100%);
+    }
+    35%{
+        transform: translateY(-212%);
+    }
+    50%{
+        transform: translateY(-200%);
+    }
+    60%{
+        transform: translateY(-312%);
+    }
+    75%{
+        transform: translateY(-300%);
+    }
+    85%{
+        transform: translateY(-412%);
+    }
+    100%{
+        transform: translateY(-400%);
+    }
+}
+.logo{
+    height: 100px;
+    width: 100px;
+    background-color: black;
+    margin-top: 100px;
+    transition: 6s;
+}
+.logo img{
+    height: 100px;
+    width: 100px;
+    border-radius: 25px;
+}
+.start{
+   margin-top: 50px;
+   height: 50px;
+   width: 300px;
+   border-style: solid;
+   border-color: #323232;
+   border-radius: 20px;
+   text-align: center;
+   font-family:Arial, Helvetica, sans-serif;
+   font-size: larger;
+   background-color: #faa629;
+}
+.start:active{
+    background-color: #f5d224;
+}
+

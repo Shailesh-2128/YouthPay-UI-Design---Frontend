@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouthPay - Home</title>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #faa629;
+            --secondary-color: #323232;
+            --dark-color: #121212;
+            --light-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #121212, #2c3e50);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .mobile-container {
+            position: relative;
+            width: 350px;
+            height: 650px;
+            border: 12px solid #111;
+            border-radius: 40px;
+            background-color: #000;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
+                        inset 0 0 10px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .mobile-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background-color: #111;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        .screen {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to bottom, #323232, #121212);
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(250, 166, 41, 0.1), transparent 70%);
+            z-index: 0;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(to right, #faa629, #f5d224);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: #121212;
+            font-weight: bold;
+        }
+        
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .profile-icon:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+        
+        .balance-section {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .balance-card {
+            background: linear-gradient(135deg, #faa629, #f5d224);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            animation: cardGlow 3s infinite alternate;
+        }
+        
+        @keyframes cardGlow {
+            0% { box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); }
+            100% { box-shadow: 0 15px 30px rgba(250, 166, 41, 0.3); }
+        }
+        
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .balance-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .balance-label {
+            color: rgba(0, 0, 0, 0.7);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .eye-icon {
+            color: rgba(0, 0, 0, 0.7);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .eye-icon:hover {
+            color: #121212;
+            transform: scale(1.1);
+        }
+        
+        .balance-amount {
+            color: #121212;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .balance-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .account-number {
+            color: rgba(0, 0, 0, 0.7);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .copy-btn {
+            background: rgba(0, 0, 0, 0.2);
+            border: none;
+            border-radius: 10px;
+            padding: 5px 10px;
+            color: rgba(0, 0, 0, 0.7);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(0, 0, 0, 0.3);
+            color: #121212;
+        }
+        
+        .stats-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 12px;
+            flex: 1;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        .stat-value {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+        }
+        
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .scrollable-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            z-index: 1;
+        }
+        
+        /* Custom scrollbar */
+        .scrollable-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-thumb:hover {
+            background: #f5d224;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 15px;
+            padding: 15px 10px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        .action-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+        
+        .action-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .payment-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .see-all {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border-radius: 15px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .recent-contacts {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .recent-contacts::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .recent-contacts::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .recent-contacts::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .contact {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .contact:hover {
+            transform: translateY(-3px);
+        }
+        
+        .contact-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-name {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        
+        .subscription-section {
+            margin-bottom: 20px;
+        }
+        
+        .subscription-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .subscription-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .subscription-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+        
+        .subscription-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .subscription-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.7rem;
+            text-align: center;
+        }
+        
+        .page-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        
+        .page-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            border-radius: 15px;
+            padding: 15px 10px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .page-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+        
+        .page-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+        
+        .page-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .ads-section {
+            margin-bottom: 20px;
+        }
+        
+        .ads-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+        }
+        
+        .ads-container::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .ads-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .ads-container::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .ad-item {
+            min-width: 200px;
+            height: 100px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .ad-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .safety-alerts {
+            margin-bottom: 20px;
+        }
+        
+        .alert-item {
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid #ff6b6b;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 400px) {
+            .mobile-container {
+                width: 320px;
+                height: 600px;
+            }
+            
+            .balance-amount {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 350px) {
+            .mobile-container {
+                width: 300px;
+                height: 580px;
+            }
+            
+            .screen {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="screen">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">
+                    <div class="logo-icon">YP</div>
+                    YouthPay
+                </div>
+                <a href="profile.html" class="profile-icon">
+                    <i class="bi bi-person"></i>
+                </a>
+            </div>
+            
+            <!-- Enhanced Balance Section -->
+            <div class="balance-section">
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <div class="balance-label">Available Balance</div>
+                        <i class="bi bi-eye eye-icon" id="balanceToggle"></i>
+                    </div>
+                    <div class="balance-amount" id="balanceAmount">₹2,458.50</div>
+                    <div class="balance-details">
+                        <div class="account-number">UPI: 9182736450@youthpay</div>
+                        <button class="copy-btn" id="copyUpi">Copy</button>
+                    </div>
+                </div>
+                
+                <!-- Stats Section -->
+                <div class="stats-section">
+                    <div class="stat-item">
+                        <div class="stat-value">₹1,200</div>
+                        <div class="stat-label">Received</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">₹850</div>
+                        <div class="stat-label">Sent</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">₹299</div>
+                        <div class="stat-label">Bills</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-wrapper">
+                <div class="scrollable-content">
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <a href="pay.html" class="action-btn">
+                            <i class="bi bi-arrow-up-circle action-icon"></i>
+                            <span class="action-label">Send</span>
+                        </a>
+                        <div class="action-btn" id="receive-btn">
+                            <i class="bi bi-arrow-down-circle action-icon"></i>
+                            <span class="action-label">Receive</span>
+                        </div>
+                        <div class="action-btn">
+                            <i class="bi bi-qr-code-scan action-icon"></i>
+                            <span class="action-label">Scan</span>
+                        </div>
+                        <div class="action-btn">
+                            <i class="bi bi-lightning-charge action-icon"></i>
+                            <span class="action-label">Recharge</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Section -->
+                    <div class="payment-section">
+                        <div class="section-title">
+                            Pay UPI ID or Number
+                            <a href="pay.html" class="see-all">See All</a>
+                        </div>
+                        
+                        <!-- Search Bar -->
+                        <div class="search-container">
+                            <i class="bi bi-search search-icon"></i>
+                            <input type="text" class="search-input" placeholder="Search contacts or UPI ID">
+                        </div>
+                        
+                        <!-- Recent Contacts -->
+                        <div class="recent-contacts">
+                            <div class="contact">
+                                <div class="contact-avatar" style="background: rgba(128, 0, 128, 0.3);">M</div>
+                                <div class="contact-name">Mohan</div>
+                            </div>
+                            <div class="contact">
+                                <div class="contact-avatar" style="background: rgba(139, 0, 0, 0.3);">S</div>
+                                <div class="contact-name">Suresh</div>
+                            </div>
+                            <div class="contact">
+                                <div class="contact-avatar" style="background: rgba(0, 100, 0, 0.3);">A</div>
+                                <div class="contact-name">Anita</div>
+                            </div>
+                            <div class="contact">
+                                <div class="contact-avatar" style="background: rgba(0, 0, 0, 0.3);">P</div>
+                                <div class="contact-name">Priya</div>
+                            </div>
+                            <div class="contact">
+                                <div class="contact-avatar" style="background: rgba(255, 165, 0, 0.3);">R</div>
+                                <div class="contact-name">Rahul</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Subscription Section -->
+                    <div class="subscription-section">
+                        <div class="section-title">
+                            Subscriptions
+                            <a href="#" class="see-all">See All</a>
+                        </div>
+                        
+                        <div class="subscription-grid">
+                            <div class="subscription-item">
+                                <div class="subscription-icon" style="background: rgba(0, 0, 255, 0.3);">
+                                    <i class="bi bi-play-btn"></i>
+                                </div>
+                                <div class="subscription-label">Hotstar</div>
+                            </div>
+                            <div class="subscription-item">
+                                <div class="subscription-icon" style="background: rgba(229, 9, 20, 0.3);">
+                                    <i class="bi bi-film"></i>
+                                </div>
+                                <div class="subscription-label">Netflix</div>
+                            </div>
+                            <div class="subscription-item">
+                                <div class="subscription-icon" style="background: rgba(0, 168, 225, 0.3);">
+                                    <i class="bi bi-tv"></i>
+                                </div>
+                                <div class="subscription-label">Prime</div>
+                            </div>
+                            <div class="subscription-item">
+                                <div class="subscription-icon" style="background: rgba(255, 0, 0, 0.3);">
+                                    <i class="bi bi-music-note"></i>
+                                </div>
+                                <div class="subscription-label">M4You</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Page Navigation Buttons -->
+                    <div class="page-buttons">
+                        <a href="pay.html" class="page-btn">
+                            <i class="bi bi-arrow-up-circle page-icon"></i>
+                            <div class="page-label">Pay</div>
+                        </a>
+                        <a href="history.html" class="page-btn">
+                            <i class="bi bi-clock-history page-icon"></i>
+                            <div class="page-label">History</div>
+                        </a>
+                        <a href="alert.html" class="page-btn">
+                            <i class="bi bi-bell page-icon"></i>
+                            <div class="page-label">Alert</div>
+                        </a>
+                    </div>
+                    
+                    <!-- Ads Section -->
+                    <div class="ads-section">
+                        <div class="section-title">
+                            Offers & Deals
+                        </div>
+                        
+                        <div class="ads-container">
+                            <div class="ad-item">
+                                PS5 - Special Offers
+                            </div>
+                            <div class="ad-item">
+                                Blinkit - 50% Off
+                            </div>
+                            <div class="ad-item">
+                                BookMyShow - Buy 1 Get 1
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safety Alerts -->
+                    <div class="safety-alerts">
+                        <div class="alert-item">
+                            Do not click on any unknown links
+                        </div>
+                        <div class="alert-item">
+                            Never share your OTPs with anyone
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Balance visibility toggle
+            const balanceToggle = document.getElementById('balanceToggle');
+            const balanceAmount = document.getElementById('balanceAmount');
+            let balanceVisible = true;
+            
+            balanceToggle.addEventListener('click', function() {
+                balanceVisible = !balanceVisible;
+                if (balanceVisible) {
+                    balanceAmount.textContent = '₹2,458.50';
+                    balanceToggle.classList.remove('bi-eye-slash');
+                    balanceToggle.classList.add('bi-eye');
+                } else {
+                    balanceAmount.textContent = '₹•••••';
+                    balanceToggle.classList.remove('bi-eye');
+                    balanceToggle.classList.add('bi-eye-slash');
+                }
+            });
+            
+            // Copy UPI ID functionality
+            const copyUpi = document.getElementById('copyUpi');
+            
+            copyUpi.addEventListener('click', function() {
+                const upiId = '9182736450@youthpay';
+                navigator.clipboard.writeText(upiId).then(function() {
+                    const originalText = copyUpi.textContent;
+                    copyUpi.textContent = 'Copied!';
+                    copyUpi.style.background = 'rgba(76, 175, 80, 0.3)';
+                    
+                    setTimeout(function() {
+                        copyUpi.textContent = originalText;
+                        copyUpi.style.background = 'rgba(0, 0, 0, 0.2)';
+                    }, 2000);
+                });
+            });
+            
+            // Add click functionality to action buttons
+            const actionButtons = document.querySelectorAll('.action-btn');
+            
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (!this.href) { // Only for buttons without links
+                        const label = this.querySelector('.action-label').textContent;
+                        alert(`${label} feature would open here`);
+                    }
+                });
+            });
+            
+            // Add click functionality to contacts
+            const contacts = document.querySelectorAll('.contact');
+            
+            contacts.forEach(contact => {
+                contact.addEventListener('click', function() {
+                    const name = this.querySelector('.contact-name').textContent;
+                    alert(`Opening payment screen for ${name}`);
+                });
+            });
+            
+            // Add click functionality to subscription items
+            const subscriptionItems = document.querySelectorAll('.subscription-item');
+            
+            subscriptionItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const label = this.querySelector('.subscription-label').textContent;
+                    alert(`Opening ${label} subscription page`);
+                });
+            });
+            
+            // Add click functionality to ad items
+            const adItems = document.querySelectorAll('.ad-item');
+            
+            adItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const text = this.textContent;
+                    alert(`Opening offer: ${text}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

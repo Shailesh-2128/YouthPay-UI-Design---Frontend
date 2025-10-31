@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Verification - YouthPay</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #faa629;
+            --secondary-color: #323232;
+            --dark-color: #121212;
+            --light-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #121212, #2c3e50);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .mobile-container {
+            position: relative;
+            width: 350px;
+            height: 650px;
+            border: 12px solid #111;
+            border-radius: 40px;
+            background-color: #000;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
+                        inset 0 0 10px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .mobile-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background-color: #111;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        .screen {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to bottom, #323232, #121212);
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(250, 166, 41, 0.1), transparent 70%);
+            z-index: 0;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 2;
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        
+        .scrollable-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            z-index: 1;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        /* Custom scrollbar */
+        .scrollable-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-thumb:hover {
+            background: #f5d224;
+        }
+        
+        .content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100%;
+            padding-bottom: 20px;
+        }
+        
+        .otp-img {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .otp-img img {
+            width: 120px;
+            height: 120px;
+            filter: invert(70%) sepia(67%) saturate(482%) hue-rotate(349deg) brightness(102%) contrast(97%);
+            opacity: 0.8;
+        }
+        
+        .title {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .title h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .title p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            max-width: 250px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .otp-input-container {
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        .otp-inputs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .otp-input {
+            width: 45px;
+            height: 55px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .otp-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 5px 20px rgba(250, 166, 41, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .resend-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .resend-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .resend-text a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .resend-text a:hover {
+            text-decoration: underline;
+        }
+        
+        .resend-text.disabled {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .resend-text.disabled a {
+            pointer-events: none;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .verify-btn-container {
+            margin-top: auto;
+            margin-bottom: 20px;
+            z-index: 1;
+            width: 100%;
+        }
+        
+        .verify-btn {
+            background: linear-gradient(to right, #faa629, #f5d224);
+            color: #121212;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(250, 166, 41, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .verify-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(250, 166, 41, 0.4);
+        }
+        
+        .verify-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 15px rgba(250, 166, 41, 0.4);
+        }
+        
+        .verify-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .verify-btn:hover::after {
+            left: 100%;
+        }
+        
+        .verify-btn a {
+            color: #121212;
+            text-decoration: none;
+            display: block;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 400px) {
+            .mobile-container {
+                width: 320px;
+                height: 600px;
+            }
+            
+            .title h1 {
+                font-size: 1.6rem;
+            }
+            
+            .otp-img img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .otp-input {
+                width: 40px;
+                height: 50px;
+            }
+        }
+        
+        @media (max-width: 350px) {
+            .mobile-container {
+                width: 300px;
+                height: 580px;
+            }
+            
+            .screen {
+                padding: 15px;
+            }
+            
+            .otp-input {
+                width: 35px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="screen">
+            <a href="create_account.html" class="back-btn">⬅</a>
+            
+            <div class="content-wrapper">
+                <div class="scrollable-content">
+                    <div class="content">
+                        <div class="otp-img">
+                            <!-- Placeholder for OTP image - replace with your actual image -->
+                            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 14V16M6 14V16M18 14V16M5 8H19C20.1046 8 21 8.89543 21 10V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V10C3 8.89543 3.89543 8 5 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M7 8V6C7 4.89543 7.89543 4 9 4H15C16.1046 4 17 4.89543 17 6V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M16 12H16.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="title">
+                            <h1>Parent Number Verify</h1>
+                            <p>Enter the 6-digit code sent to your parent's phone number</p>
+                        </div>
+                        
+                        <div class="otp-input-container">
+                            <div class="otp-inputs">
+                                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                            </div>
+                            
+                            <div class="resend-container">
+                                <p class="resend-text disabled" id="resendText">
+                                    Resend OTP in: <span id="countdown">30</span>s
+                                </p>
+                                <p class="resend-text" id="resendLink" style="display: none;">
+                                    Didn't receive code? <a href="#" id="resendBtn">Resend OTP</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="verify-btn-container">
+                    <button class="verify-btn" id="verifyBtn">
+                        <a href="parentotpverfiy.html">Verify Parent Number</a>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // OTP input auto-focus and navigation
+            const otpInputs = document.querySelectorAll('.otp-input');
+            
+            otpInputs.forEach((input, index) => {
+                // Focus on first input initially
+                if (index === 0) {
+                    input.focus();
+                }
+                
+                // Handle input
+                input.addEventListener('input', (e) => {
+                    // Only allow numbers
+                    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                    
+                    // Move to next input if current input has value
+                    if (e.target.value && index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                    
+                    // Enable verify button if all inputs are filled
+                    checkOTPCompletion();
+                });
+                
+                // Handle backspace
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                });
+                
+                // Handle paste
+                input.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const pasteData = e.clipboardData.getData('text').replace(/[^0-9]/g, '');
+                    
+                    if (pasteData.length === 6) {
+                        // Fill all inputs with pasted data
+                        for (let i = 0; i < 6; i++) {
+                            if (otpInputs[i]) {
+                                otpInputs[i].value = pasteData[i] || '';
+                            }
+                        }
+                        // Focus last input
+                        if (otpInputs[5]) {
+                            otpInputs[5].focus();
+                        }
+                        checkOTPCompletion();
+                    }
+                });
+            });
+            
+            // Countdown timer for resend OTP
+            let countdown = 30;
+            const countdownElement = document.getElementById('countdown');
+            const resendText = document.getElementById('resendText');
+            const resendLink = document.getElementById('resendLink');
+            
+            const timer = setInterval(() => {
+                countdown--;
+                countdownElement.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(timer);
+                    resendText.style.display = 'none';
+                    resendLink.style.display = 'block';
+                }
+            }, 1000);
+            
+            // Resend OTP functionality
+            document.getElementById('resendBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Reset countdown
+                countdown = 30;
+                countdownElement.textContent = countdown;
+                resendText.style.display = 'block';
+                resendLink.style.display = 'none';
+                
+                // Show success message (in a real app, this would resend the OTP)
+                alert('OTP has been resent to your parent\'s phone number');
+                
+                // Clear OTP inputs
+                otpInputs.forEach(input => {
+                    input.value = '';
+                });
+                otpInputs[0].focus();
+                checkOTPCompletion();
+                
+                // Restart timer
+                const newTimer = setInterval(() => {
+                    countdown--;
+                    countdownElement.textContent = countdown;
+                    
+                    if (countdown <= 0) {
+                        clearInterval(newTimer);
+                        resendText.style.display = 'none';
+                        resendLink.style.display = 'block';
+                    }
+                }, 1000);
+            });
+            
+            // Check if all OTP inputs are filled
+            function checkOTPCompletion() {
+                const allFilled = Array.from(otpInputs).every(input => input.value);
+                const verifyBtn = document.getElementById('verifyBtn');
+                
+                if (allFilled) {
+                    verifyBtn.style.animation = 'pulse 1s infinite';
+                    verifyBtn.disabled = false;
+                } else {
+                    verifyBtn.style.animation = 'none';
+                    verifyBtn.disabled = false;
+                }
+            }
+            
+            // Initial check
+            checkOTPCompletion();
+        });
+    </script>
+</body>
+</html>

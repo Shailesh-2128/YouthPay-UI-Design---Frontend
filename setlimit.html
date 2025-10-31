@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Limit - YouthPay</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #faa629;
+            --secondary-color: #323232;
+            --dark-color: #121212;
+            --light-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #121212, #2c3e50);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .mobile-container {
+            position: relative;
+            width: 350px;
+            height: 650px;
+            border: 12px solid #111;
+            border-radius: 40px;
+            background-color: #000;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
+                        inset 0 0 10px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .mobile-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background-color: #111;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        .screen {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to bottom, #323232, #121212);
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(250, 166, 41, 0.1), transparent 70%);
+            z-index: 0;
+        }
+        
+        .header-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+        
+        .back-btn, .skip-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .skip-btn {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .back-btn:hover, .skip-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 1;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .limit-img {
+            margin-bottom: 30px;
+        }
+        
+        .limit-img img {
+            width: 140px;
+            height: 140px;
+            filter: invert(70%) sepia(67%) saturate(482%) hue-rotate(349deg) brightness(102%) contrast(97%);
+            opacity: 0.8;
+        }
+        
+        .title {
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .title h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #faa629, #f5d224);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .title p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            max-width: 250px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .limit-input-container {
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        
+        .limit-input-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        
+        .currency-symbol {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+        
+        .limit-input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border-radius: 15px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .limit-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 5px 20px rgba(250, 166, 41, 0.3);
+            transform: scale(1.02);
+        }
+        
+        .limit-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1rem;
+        }
+        
+        .input-hint {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .continue-btn-container {
+            margin-top: auto;
+            margin-bottom: 30px;
+            z-index: 1;
+            width: 100%;
+            animation: slideUp 1s ease-out 0.5s both;
+        }
+        
+        .continue-btn {
+            background: linear-gradient(to right, #faa629, #f5d224);
+            color: #121212;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(250, 166, 41, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(250, 166, 41, 0.4);
+        }
+        
+        .continue-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 15px rgba(250, 166, 41, 0.4);
+        }
+        
+        .continue-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .continue-btn:hover::after {
+            left: 100%;
+        }
+        
+        .continue-btn a {
+            color: #121212;
+            text-decoration: none;
+            display: block;
+        }
+        
+        /* Validation styling */
+        .limit-input.invalid {
+            border: 1px solid rgba(255, 0, 0, 0.5);
+        }
+        
+        .limit-input.valid {
+            border: 1px solid rgba(0, 255, 0, 0.3);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 400px) {
+            .mobile-container {
+                width: 320px;
+                height: 600px;
+            }
+            
+            .title h1 {
+                font-size: 1.8rem;
+            }
+            
+            .limit-img img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .limit-input {
+                padding: 14px 18px 14px 45px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 350px) {
+            .mobile-container {
+                width: 300px;
+                height: 580px;
+            }
+            
+            .screen {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="screen">
+            <div class="header-buttons">
+                <a href="openapp.html" class="back-btn">⬅</a>
+                <a href="succesfullaccount.html" class="skip-btn">Skip</a>
+            </div>
+            
+            <div class="content">
+                <div class="limit-img">
+                    <!-- Placeholder for limit image - replace with your actual image -->
+                    <svg width="140" height="140" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M15 9L9 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9 9L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                
+                <div class="title">
+                    <h1>Set the Limit</h1>
+                    <p>Set a monthly spending limit for safe money management</p>
+                </div>
+                
+                <div class="limit-input-container">
+                    <div class="limit-input-wrapper">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" id="limitInput" class="limit-input" placeholder="Enter amount" min="1" max="5000">
+                    </div>
+                    <p class="input-hint">Maximum limit: ₹5000</p>
+                </div>
+            </div>
+            
+            <div class="continue-btn-container">
+                <button class="continue-btn" id="continueBtn">
+                    <a href="succesfullaccount.html">Continue</a>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const limitInput = document.getElementById('limitInput');
+            const continueBtn = document.getElementById('continueBtn');
+            
+            // Input validation
+            limitInput.addEventListener('input', function() {
+                validateLimitInput();
+            });
+            
+            limitInput.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            limitInput.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+            
+            // Form submission handling
+            continueBtn.addEventListener('click', function(e) {
+                if (!validateLimitInput()) {
+                    e.preventDefault();
+                    alert('Please enter a valid amount between ₹1 and ₹5000');
+                    limitInput.focus();
+                }
+            });
+            
+            function validateLimitInput() {
+                const value = parseInt(limitInput.value);
+                let isValid = false;
+                
+                // Clear previous validation classes
+                limitInput.classList.remove('invalid', 'valid');
+                
+                if (isNaN(value) || value < 1 || value > 5000) {
+                    limitInput.classList.add('invalid');
+                    isValid = false;
+                } else {
+                    limitInput.classList.add('valid');
+                    isValid = true;
+                    
+                    // Add pulse animation when valid
+                    continueBtn.style.animation = 'pulse 1s infinite';
+                }
+                
+                return isValid;
+            }
+            
+            // Initial validation
+            validateLimitInput();
+        });
+    </script>
+</body>
+</html>

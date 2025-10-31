@@ -1,0 +1,125 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.back{
+    margin-top: 10px;
+    margin-left: 10px;
+    padding-bottom: 50px;
+    padding-top:-50px ;
+    height: 10px;
+    width: 50px;
+    font-size: 50px;
+    font-family:Arial, Helvetica, sans-serif;
+    background-color: black;
+    color: #faa629;
+    border: none;
+}
+
+.numimg{
+    height: 100px;
+    width: 326px;
+}
+.numimg img{
+    height: 130px;
+    width: 130px;
+    margin-left: 90px;
+}
+.phone{
+    margin-top: 50px;
+    font-family: fantasy;
+    height: 120px;
+    width: 326px;
+    font-size: 40px;
+    color: white;
+    margin-left: 10px;
+}
+.one{
+ margin-left: 70px;
+}
+.two{
+    margin-left: 40px;
+}
+
+.number{
+    display: flex;
+    margin-left: 30px;
+
+}
+.nineone{
+    height: 30px;
+    width: 40px;
+    font-size: 20px;
+    font-family: fantasy;
+    text-align: center;
+    color: #faa629;
+    background-color: black;
+    margin-top: 2px;
+    border: none;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-bottom: solid;
+    border-bottom-color: #faa629;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.NUMBER{
+    height: 35px;
+    width: 220px;
+}
+
+.number input{
+   background-color: black;
+   font-family: fantasy;
+   font-size: 20px;
+   color: white;
+   border: none;
+   margin-top: 2px;
+   padding-left: 2px;
+   padding-bottom: 5px;
+   padding-right: 10px;
+   
+   border-bottom: solid;
+    border-bottom-color: #faa629;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+.verfiy{
+    margin-top: 80px;
+    height: 60px;
+    width: 326px;
+    margin-left: 10px;
+}
+
+.terms{
+    color: rgb(198, 186, 186);
+    font-family: Arial, Helvetica, sans-serif;
+}
+.terms a{
+    color: #faa629;
+}
+.letsverfiy{
+    height: 50px;
+    width: 326px;
+    margin-top: 25px;
+}
+
+.letverfiy button{
+   margin-left: 13px;
+   height: 50px;
+   width: 300px;
+   border-style: solid;
+   border-color: black;
+   border-radius: 20px;
+   text-align: center;
+   font-family:Arial, Helvetica, sans-serif;
+   font-size: larger;
+   background-color: #faa629;
+}
+
+a{
+    text-decoration: none;
+    color: black;
+}

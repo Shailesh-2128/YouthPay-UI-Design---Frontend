@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay - YouthPay</title>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #faa629;
+            --secondary-color: #323232;
+            --dark-color: #121212;
+            --light-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #121212, #2c3e50);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .mobile-container {
+            position: relative;
+            width: 350px;
+            height: 650px;
+            border: 12px solid #111;
+            border-radius: 40px;
+            background-color: #000;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
+                        inset 0 0 10px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .mobile-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background-color: #111;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        .screen {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to bottom, #323232, #121212);
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(250, 166, 41, 0.1), transparent 70%);
+            z-index: 0;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(to right, #faa629, #f5d224);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: #121212;
+            font-weight: bold;
+        }
+        
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+        
+        .page-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .scrollable-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            z-index: 1;
+        }
+        
+        /* Custom scrollbar */
+        .scrollable-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-thumb:hover {
+            background: #f5d224;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border-radius: 15px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .section-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .see-all {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        
+        .recent-contacts {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .recent-contacts::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .recent-contacts::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .recent-contacts::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .contact {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .contact:hover {
+            transform: translateY(-3px);
+        }
+        
+        .contact-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-name {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        
+        .contacts-list {
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .contact-item-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-item-details {
+            flex-grow: 1;
+        }
+        
+        .contact-item-name {
+            color: white;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .contact-item-upi {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+        }
+        
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 15px 10px;
+            margin-top: auto;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-item:hover {
+            color: white;
+        }
+        
+        .nav-icon {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 400px) {
+            .mobile-container {
+                width: 320px;
+                height: 600px;
+            }
+        }
+        
+        @media (max-width: 350px) {
+            .mobile-container {
+                width: 300px;
+                height: 580px;
+            }
+            
+            .screen {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="screen">
+            <!-- Header -->
+            <div class="header">
+                <a href="youthpay.html" class="back-btn">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <div class="logo">
+                    <div class="logo-icon">YP</div>
+                    YouthPay
+                </div>
+                <div class="profile-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+            </div>
+            
+            <!-- Page Title -->
+            <div class="page-title">Send Money</div>
+            
+            <div class="content-wrapper">
+                <div class="scrollable-content">
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <i class="bi bi-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Name, Phone number, UPI ID">
+                    </div>
+                    
+                    <!-- Quick Contacts -->
+                    <div class="section-title">
+                        Quick Contacts
+                        <a href="#" class="see-all">See All</a>
+                    </div>
+                    
+                    <div class="recent-contacts">
+                        <div class="contact">
+                            <div class="contact-avatar">P</div>
+                            <div class="contact-name">Piyush</div>
+                        </div>
+                        <div class="contact">
+                            <div class="contact-avatar">V</div>
+                            <div class="contact-name">Vedant</div>
+                        </div>
+                        <div class="contact">
+                            <div class="contact-avatar">T</div>
+                            <div class="contact-name">Tushar</div>
+                        </div>
+                        <div class="contact">
+                            <div class="contact-avatar">S</div>
+                            <div class="contact-name">Saifali</div>
+                        </div>
+                        <div class="contact">
+                            <div class="contact-avatar">R</div>
+                            <div class="contact-name">Rahul</div>
+                        </div>
+                        <div class="contact">
+                            <div class="contact-avatar">A</div>
+                            <div class="contact-name">Anita</div>
+                        </div>
+                    </div>
+                    
+                    <!-- All Contacts -->
+                    <div class="section-title">
+                        All Contacts
+                    </div>
+                    
+                    <div class="contacts-list">
+                        <div class="contact-item">
+                            <div class="contact-item-avatar">P</div>
+                            <div class="contact-item-details">
+                                <div class="contact-item-name">Piyush Shinde</div>
+                                <div class="contact-item-upi">piyush@youthpay</div>
+                            </div>
+                            <i class="bi bi-chevron-right" style="color: rgba(255, 255, 255, 0.5);"></i>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-item-avatar">V</div>
+                            <div class="contact-item-details">
+                                <div class="contact-item-name">Vedant</div>
+                                <div class="contact-item-upi">vedant@oksbi</div>
+                            </div>
+                            <i class="bi bi-chevron-right" style="color: rgba(255, 255, 255, 0.5);"></i>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-item-avatar">T</div>
+                            <div class="contact-item-details">
+                                <div class="contact-item-name">Tushar Thakre</div>
+                                <div class="contact-item-upi">tushar@youthpay</div>
+                            </div>
+                            <i class="bi bi-chevron-right" style="color: rgba(255, 255, 255, 0.5);"></i>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-item-avatar">S</div>
+                            <div class="contact-item-details">
+                                <div class="contact-item-name">Saifali</div>
+                                <div class="contact-item-upi">saifali@paytm</div>
+                            </div>
+                            <i class="bi bi-chevron-right" style="color: rgba(255, 255, 255, 0.5);"></i>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-item-avatar">R</div>
+                            <div class="contact-item-details">
+                                <div class="contact-item-name">Rahul Sharma</div>
+                                <div class="contact-item-upi">rahul@ybl</div>
+                            </div>
+                            <i class="bi bi-chevron-right" style="color: rgba(255, 255, 255, 0.5);"></i>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-item-avatar">A</div>
+                            <div class="contact-item-details">
+                                <div class="contact-item-name">Anita Verma</div>
+                                <div class="contact-item-upi">anita@youthpay</div>
+                            </div>
+                            <i class="bi bi-chevron-right" style="color: rgba(255, 255, 255, 0.5);"></i>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-item-avatar">M</div>
+                            <div class="contact-item-details">
+                                <div class="contact-item-name">Mohan Kumar</div>
+                                <div class="contact-item-upi">mohan@oksbi</div>
+                            </div>
+                            <i class="bi bi-chevron-right" style="color: rgba(255, 255, 255, 0.5);"></i>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-item-avatar">S</div>
+                            <div class="contact-item-details">
+                                <div class="contact-item-name">Suresh Patel</div>
+                                <div class="contact-item-upi">suresh@youthpay</div>
+                            </div>
+                            <i class="bi bi-chevron-right" style="color: rgba(255, 255, 255, 0.5);"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Navigation -->
+              
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click functionality to contact items
+            const contacts = document.querySelectorAll('.contact, .contact-item');
+            
+            contacts.forEach(contact => {
+                contact.addEventListener('click', function() {
+                    const name = this.querySelector('.contact-name, .contact-item-name').textContent;
+                    alert(`Opening payment screen for ${name}`);
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const contactItems = document.querySelectorAll('.contact-item');
+                
+                contactItems.forEach(item => {
+                    const name = item.querySelector('.contact-item-name').textContent.toLowerCase();
+                    const upi = item.querySelector('.contact-item-upi').textContent.toLowerCase();
+                    
+                    if (name.includes(searchTerm) || upi.includes(searchTerm)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

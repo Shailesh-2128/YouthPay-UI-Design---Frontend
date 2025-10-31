@@ -1,0 +1,125 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.back{
+    margin-top: 10px;
+    margin-left: 10px;
+    padding-bottom: 50px;
+    padding-top:-50px ;
+    height: 10px;
+    width: 50px;
+    font-size: 50px;
+    font-family:Arial, Helvetica, sans-serif;
+    background-color: black;
+    color: #faa629;
+    border: none;
+}
+
+.send{
+    height: 40px;
+    width: 300px;
+    color: white;
+    font-family: sans-serif;
+    font-size: 30px;
+    text-align: center;
+    margin-top: 20px;
+    margin-left: 10px;
+}
+
+.search{
+    height: 40px;
+    width: 220px;
+    margin-top: 30px;
+    margin-left: 40px;
+    padding-left: 15px;
+    border-radius: 10px;
+    font-family: sans-serif;
+    background-color: #323232;
+    font-size: 15px;
+    border-style: solid;
+    border-top: none;
+    border-bottom-color:#faa629;
+    border-bottom-width: 3px;
+    color: white;
+}
+.con{
+    height: 30px;
+    width: 60px;
+    margin-top: 30px;
+    font-size: 20px;
+    margin-left: 30px;
+    color: lightgray;
+    font-family: sans-serif;
+}
+.name1{
+    height: 40px;
+    width: 280px;
+    margin-left: 20px;
+    border-style: solid;
+    border-bottom-color: lightgray;
+    border-bottom-width: 1px;
+    display: flex;
+}
+.name1 p{
+    margin-left: 15px;
+    margin-top: 10px;
+    color: white;
+    font-family: sans-serif;
+    font-size: large;
+}
+
+.name2{
+    height: 40px;
+    width: 280px;
+    margin-top: 10px;
+    margin-left: 20px;
+    border-style: solid;
+    border-bottom-color: lightgray;
+    border-bottom-width: 1px;
+    display: flex;
+}
+.name2 p{
+    margin-left: 15px;
+    margin-top: 10px;
+    color: white;
+    font-family: sans-serif;
+    font-size: large;
+}
+
+.name3{
+    height: 40px;
+    width: 280px;
+    margin-top: 10px;
+    margin-left: 20px;
+    border-style: solid;
+    border-bottom-color: lightgray;
+    border-bottom-width: 1px;
+    display: flex;
+}
+.name3 p{
+    margin-left: 15px;
+    margin-top: 10px;
+    color: white;
+    font-family: sans-serif;
+    font-size: large;
+}
+
+.name4{
+    height: 40px;
+    width: 280px;
+    margin-top: 10px;
+    margin-left: 20px;
+    border-style: solid;
+    border-bottom-color: lightgray;
+    border-bottom-width: 1px;
+    display: flex;
+}
+.name4 p{
+    margin-left: 15px;
+    margin-top: 10px;
+    color: white;
+    font-family: sans-serif;
+    font-size: large;
+}

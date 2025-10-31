@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - YouthPay</title>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #faa629;
+            --secondary-color: #323232;
+            --dark-color: #121212;
+            --light-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #121212, #2c3e50);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .mobile-container {
+            position: relative;
+            width: 350px;
+            height: 650px;
+            border: 12px solid #111;
+            border-radius: 40px;
+            background-color: #000;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
+                        inset 0 0 10px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .mobile-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background-color: #111;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        .screen {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to bottom, #323232, #121212);
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(250, 166, 41, 0.1), transparent 70%);
+            z-index: 0;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(to right, #faa629, #f5d224);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: #121212;
+            font-weight: bold;
+        }
+        
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+        
+        .page-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .month-filter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+        
+        .month-label {
+            color: white;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            padding: 8px 15px;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .filter-icon {
+            margin-right: 5px;
+        }
+        
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .scrollable-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            z-index: 1;
+        }
+        
+        /* Custom scrollbar */
+        .scrollable-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-thumb:hover {
+            background: #f5d224;
+        }
+        
+        .transaction-history {
+            margin-bottom: 20px;
+        }
+        
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .transaction-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .transaction-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .transaction-details {
+            flex-grow: 1;
+        }
+        
+        .transaction-name {
+            color: white;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .transaction-date {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .amount-sent {
+            color: #ff6b6b;
+        }
+        
+        .amount-received {
+            color: #4CAF50;
+        }
+        
+        .amount-failed {
+            color: #ff9800;
+        }
+        
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 15px 10px;
+            margin-top: auto;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-item:hover {
+            color: white;
+        }
+        
+        .nav-icon {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 400px) {
+            .mobile-container {
+                width: 320px;
+                height: 600px;
+            }
+        }
+        
+        @media (max-width: 350px) {
+            .mobile-container {
+                width: 300px;
+                height: 580px;
+            }
+            
+            .screen {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="screen">
+            <!-- Header -->
+            <div class="header">
+                <a href="youthpay.html" class="back-btn">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <div class="logo">
+                    <div class="logo-icon">YP</div>
+                    YouthPay
+                </div>
+                <div class="profile-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+            </div>
+            
+            <!-- Page Title -->
+            <div class="page-title">Transaction History</div>
+            
+            <!-- Month Filter -->
+            <div class="month-filter">
+                <div class="month-label">This Month</div>
+                <button class="filter-btn">
+                    <i class="bi bi-funnel filter-icon"></i>
+                    Filter
+                </button>
+            </div>
+            
+            <div class="content-wrapper">
+                <div class="scrollable-content">
+                    <!-- Transaction History -->
+                    <div class="transaction-history">
+                        <div class="transaction-item">
+                            <div class="transaction-avatar">V</div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Vedant</div>
+                                <div class="transaction-date">Today, 11:30 AM</div>
+                            </div>
+                            <div class="transaction-amount amount-received">+₹500</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-avatar">P</div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Piyesh Shinde</div>
+                                <div class="transaction-date">Yesterday, 04:20 PM</div>
+                            </div>
+                            <div class="transaction-amount amount-sent">-₹200</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-avatar">S</div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Saif@ybl</div>
+                                <div class="transaction-date">Oct 30, 09:15 AM</div>
+                            </div>
+                            <div class="transaction-amount amount-received">+₹20</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-avatar">T</div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Tushar@youthpay</div>
+                                <div class="transaction-date">Oct 28, 02:45 PM</div>
+                            </div>
+                            <div class="transaction-amount amount-failed">!Failed</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-avatar">R</div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Rahul Sharma</div>
+                                <div class="transaction-date">Oct 27, 10:20 AM</div>
+                            </div>
+                            <div class="transaction-amount amount-received">+₹1,200</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-avatar">A</div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Amazon Pay</div>
+                                <div class="transaction-date">Oct 26, 07:30 PM</div>
+                            </div>
+                            <div class="transaction-amount amount-sent">-₹850</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-avatar">M</div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Mobile Recharge</div>
+                                <div class="transaction-date">Oct 25, 08:15 AM</div>
+                            </div>
+                            <div class="transaction-amount amount-sent">-₹299</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-avatar">F</div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Food Delivery</div>
+                                <div class="transaction-date">Oct 24, 06:45 PM</div>
+                            </div>
+                            <div class="transaction-amount amount-sent">-₹480</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Navigation -->
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click functionality to transaction items
+            const transactions = document.querySelectorAll('.transaction-item');
+            
+            transactions.forEach(transaction => {
+                transaction.addEventListener('click', function() {
+                    const name = this.querySelector('.transaction-name').textContent;
+                    const amount = this.querySelector('.transaction-amount').textContent;
+                    const date = this.querySelector('.transaction-date').textContent;
+                    
+                    alert(`Transaction Details:\n\nName: ${name}\nAmount: ${amount}\nDate: ${date}`);
+                });
+            });
+            
+            // Filter button functionality
+            const filterBtn = document.querySelector('.filter-btn');
+            
+            filterBtn.addEventListener('click', function() {
+                alert('Filter options would appear here');
+            });
+        });
+    </script>
+</body>
+</html>
